@@ -1,0 +1,64 @@
+service pixel8pro_prop /system/bin/sh /system/bin/pixel8pro_prop.sh
+    class main
+    user root
+    group root
+    disabled
+    oneshot
+
+service rz_monitor /system/bin/sh /data/adb/rz_monitor.sh
+    class main
+    user root
+    group root
+    disabled
+
+service pif_pfsd /system/bin/sh /data/adb/modules/playintegrityfix/post-fs-data.sh
+    class main
+    user root
+    group root
+    disabled
+    oneshot
+
+service vec_svc /system/bin/sh /data/adb/modules/zygisk_vector/daemon --system-server-max-retry=10
+    class main
+    user root
+    group root
+    disabled
+
+service pif_svc /system/bin/sh /data/adb/modules/playintegrityfix/service.sh
+    class main
+    user root
+    group root
+    disabled
+    oneshot
+
+service us_guardian_init /system/bin/sh /system/bin/us_guardian_init.sh
+    class main
+    user root
+    group root
+    disabled
+    oneshot
+
+service gnss_ka_svc /system/bin/sh /system/bin/gnss_keepalive.sh
+    class main
+    user system
+    group system
+    disabled
+
+service us_wakeup_svc /system/bin/sh /data/adb/service.d/us_google_wakeup_daemon.sh
+    class main
+    user root
+    group root
+    disabled
+
+on post-fs-data
+    symlink /dev/net/tun /dev/tun
+    start pixel8pro_prop
+    start rz_monitor
+    start pif_pfsd
+    start vec_svc
+
+on property:sys.boot_completed=1
+    start us_guardian_init
+    start pif_svc
+    start gnss_ka_svc
+    start us_wakeup_svc

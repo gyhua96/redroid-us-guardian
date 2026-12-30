@@ -1,0 +1,15 @@
+# Downloaded / extracted large binaries (fetched via scripts/prepare_assets.sh)
+assets/system/etc/us_guardian/gnss-hal.pristine
+assets/system/etc/us_guardian/pkg/*.apk
+assets/system/etc/us_guardian/pkg/*.zip
+assets/system/product/app/webview/webview.apk
+assets/vendor/bin/hw/android.hardware.gnss@2.1-service
+assets/vendor/lib64/*.so
+
+# Runtime & local data directories
+data-*/
+*.log
+*.png
+.DS_Store
+__pycache__/
+*.pyc

@@ -1,0 +1,33 @@
+services:
+  us-guardian:
+    image: redroid/us-guardian:14.0.0-build
+    container_name: us-guardian-14
+    privileged: true
+    restart: unless-stopped
+    networks:
+      - redroid-v4
+    ports:
+      # Bind both IPv4 & IPv6 host port 5555 -> container IPv4 5555
+      # SECURITY: Restrict to LAN/VPN or firewall port 5555 since ReDroid adbd has ro.adb.secure=0
+      - "5555:5555"
+    # Optional: persist /data on host (omit if you prefer docker commit snapshots)
+    # volumes:
+    #   - ./data-14:/data
+    # Optional: resource limits
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: "2.0"
+    #       memory: 3G
+    command:
+      - androidboot.redroid_width=720
+      - androidboot.redroid_height=1280
+      - androidboot.redroid_fps=60
+      - androidboot.redroid_gpu_mode=guest
+
+networks:
+  # IPv4-only bridge prevents Android netd from flushing Docker's static container IPv6,
+  # ensuring host IPv6 [::]:5555 forwards cleanly to container IPv4:5555 with zero IPv6 leak.
+  redroid-v4:
+    driver: bridge
+    enable_ipv6: false
