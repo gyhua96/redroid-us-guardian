@@ -16,6 +16,23 @@
 
 ---
 
+## 效果展示
+
+<table>
+  <tr>
+    <td align="center"><b>Google Maps 原生蓝点定位</b></td>
+    <td align="center"><b>Google App 精确位置与天气</b></td>
+    <td align="center"><b>Cromite 浏览器 Google 搜索</b></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/images/google-maps-gps.png" width="240" alt="Google Maps Culver City GPS" /></td>
+    <td align="center"><img src="docs/images/google-app-search.png" width="240" alt="Google App Downtown Culver City" /></td>
+    <td align="center"><img src="docs/images/browser-search.png" width="240" alt="Cromite Browser Google Search Culver City" /></td>
+  </tr>
+</table>
+
+---
+
 ## 核心特性
 
 - **原生无 `mock` GPS 注入（不依赖开发者模拟定位或 Xposed 定位模块）**

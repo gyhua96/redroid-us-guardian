@@ -10,6 +10,7 @@ assets/vendor/lib64/*.so
 data-*/
 *.log
 *.png
+!docs/images/*.png
 .DS_Store
 __pycache__/
 *.pyc
