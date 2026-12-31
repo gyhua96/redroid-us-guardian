@@ -22,12 +22,12 @@
   <tr>
     <td align="center"><b>Google Maps 原生蓝点定位</b></td>
     <td align="center"><b>Google App 精确位置与天气</b></td>
-    <td align="center"><b>Cromite 浏览器 Google 搜索</b></td>
+    <td align="center"><b>浏览器 Google 搜索定位</b></td>
   </tr>
   <tr>
     <td align="center"><img src="docs/images/google-maps-gps.png" width="240" alt="Google Maps Culver City GPS" /></td>
     <td align="center"><img src="docs/images/google-app-search.png" width="240" alt="Google App Downtown Culver City" /></td>
-    <td align="center"><img src="docs/images/browser-search.png" width="240" alt="Cromite Browser Google Search Culver City" /></td>
+    <td align="center"><img src="docs/images/browser-search.png" width="240" alt="Browser Google Search Culver City" /></td>
   </tr>
 </table>
 
@@ -41,7 +41,7 @@
   - 配套 [`GnssKeepAlive`](src/gnss_keepalive/GnssKeepAlive.java) 以 `system` UID 持续保活 `gps` 与 `fused`，确保 Google Search / 浏览器等 `BALANCED` 精度请求随时获取最新坐标。
 - **Android 14 + 最新 Chromium WebView（解决 Linux 6.18 无 `/dev/ashmem` 闪退与登录人机验证卡死）**
   - 宿主机高版本内核（如 Linux 6.18）移除了 `/dev/ashmem`，在 Android 13 上无法升级 Chromium 130+，导致旧版 WebView 125 在 Google 登录人机验证处无限转圈；
-  - 升级至 **Android 14（SDK 34）** 后 Chromium 原生走 `memfd`，可直接替换为 LineageOS 官方最新 `x86_64` `webview.apk`（如 `159.0.8154.80`）及最新 `Cromite` 浏览器。
+  - 升级至 **Android 14（SDK 34）** 后 Chromium 原生走 `memfd`，可直接替换为 LineageOS 官方最新 `x86_64` `webview.apk`（如 `159.0.8154.80`），并从 Play 商店直接安装官方 **Google Chrome** 浏览器。
 - **Pixel 8 Pro (`husky`) 设备与 `release-keys` 一致性伪装（与 Android 14 原生同期对齐）**
   - 开机 `post-fs-data` 阶段通过 [`pixel8pro_prop.sh`](assets/system/bin/pixel8pro_prop.sh) 统一改写 `ro.product.*`、`ro.soc.model=Tensor G3`、`ro.build.type=user`、`ro.build.tags=release-keys`、`ro.build.fingerprint` 与 `ro.boot.verifiedbootstate=green`，并附带 `pixel_experience_2023..2025_midyear.xml`。
 - **低资源占用 & 白天低频自然活跃**
@@ -139,7 +139,7 @@ sudo docker images redroid/redroid
 git clone https://github.com/gyhua96/redroid-us-guardian.git
 cd redroid-us-guardian
 
-# 自动提取 GNSS 2.1 HAL + 8 个 vendor 依赖库，并下载最新 LineageOS WebView、ReZygisk、Vector、PIF、v2rayNG、Cromite
+# 自动提取 GNSS 2.1 HAL + 8 个 vendor 依赖库，并下载最新 LineageOS WebView、ReZygisk、Vector、PIF、v2rayNG
 sudo bash scripts/prepare_assets.sh
 ```
 
@@ -182,7 +182,7 @@ sudo docker run -d --name us-guardian-14 --privileged --restart unless-stopped \
   androidboot.redroid_gpu_mode=guest
 ```
 
-首次启动时，`us_guardian_init.sh` 会自动安装 `ReZygisk`、`Vector`、`PlayIntegrityFix`（开启 `spoofProvider=true`）以及 `v2rayNG`、`Cromite`。**等待约 40 秒后重启一次容器**使 Zygisk 模块生效：
+首次启动时，`us_guardian_init.sh` 会自动安装 `ReZygisk`、`Vector`、`PlayIntegrityFix`（开启 `spoofProvider=true`）以及 `v2rayNG`。**等待约 40 秒后重启一次容器**使 Zygisk 模块生效：
 
 ```bash
 sudo docker restart us-guardian-14
@@ -200,10 +200,10 @@ scrcpy -s <宿主机IP>:5555
 1. **配置全局代理（`v2rayNG`）**：
    - 导入你的目标美区节点，开启全局模式（切勿绕过 `com.google.android.gms`）并启动 VPN；
    - 验证出口 IP 100% 命中目标 VPS。
-2. **登录美区 Google 小号 & 更新 Google App**：
+2. **登录美区 Google 小号 & 安装官方应用**：
    - 在 Play 商店登录专用美区 Google 小号；
-   - **重要**：在 Play 商店中将 MindTheGapps 内置的旧版 `Google` App 更新至最新版（新版才会向 Google 搜索附带精确 GPS 位置）；
-   - 如需在 `Cromite` 浏览器中使用 Google 搜索定位，在站点设置中为 `https://www.google.com` 放行 **Location** 权限。
+   - **重要**：在 Play 商店中将 MindTheGapps 内置的旧版 `Google` App 更新至最新版（新版才会向 Google 搜索附带精确 GPS 位置），并直接从 Play 商店安装官方 **Google Chrome** 与 **Google Maps**；
+   - 在 Chrome 中访问 `https://www.google.com` 时，按提示允许定位权限即可同步使用美区精准 GPS 位置（`us_guardian_init.sh` 已自动为 `com.android.chrome` 授予系统定位权限）。
 3. **保存含账号状态的个人快照（可选）**：
    - 若未使用宿主机 `-v ./data:/data` 挂载，可用 `docker commit us-guardian-14 redroid/us-guardian:14.0.0-snapshot` 保存完整已登录状态（**切勿将含个人账号数据的快照推送到公开仓库**）。
 
@@ -248,7 +248,7 @@ adb shell "(printf 'GET /ip HTTP/1.1\r\nHost: api.ip.sb\r\nConnection: close\r\n
 - [ayasa520/redroid-script](https://github.com/ayasa520/redroid-script)
 - [LineageOS/android_external_chromium-webview_prebuilt_x86_64](https://github.com/LineageOS/android_external_chromium-webview_prebuilt_x86_64)
 - [PerformanC/ReZygisk](https://github.com/PerformanC/ReZygisk) / [JingMatrix/Vector](https://github.com/JingMatrix/Vector) / [KOWX712/PlayIntegrityFix](https://github.com/KOWX712/PlayIntegrityFix)
-- [uazo/cromite](https://github.com/uazo/cromite) / [2dust/v2rayNG](https://github.com/2dust/v2rayNG)
+- [2dust/v2rayNG](https://github.com/2dust/v2rayNG)
 
 ## License
 

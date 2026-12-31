@@ -76,7 +76,7 @@ sleep 10
 am start -a android.intent.action.VIEW -d "geo:${LAT},${LNG}?q=${LAT},${LNG}" com.google.android.apps.maps >/dev/null 2>&1
 sleep 12
 
-# 7. Rotate third Google app (YouTube / Google App / Cromite)
+# 7. Rotate third Google app (YouTube / Google App / Chrome)
 case "$ROT" in
   0)
     am start -a android.intent.action.VIEW -d "https://www.youtube.com/" com.google.android.youtube >/dev/null 2>&1
@@ -87,8 +87,9 @@ case "$ROT" in
     APP_TAG="google_app"
     ;;
   *)
-    am start -n org.cromite.cromite/com.google.android.apps.chrome.Main -d "https://www.google.com/search?q=weather" >/dev/null 2>&1
-    APP_TAG="cromite"
+    am start -n com.android.chrome/com.google.android.apps.chrome.Main -d "https://www.google.com/search?q=weather" >/dev/null 2>&1 || \
+      am start -a android.intent.action.VIEW -d "https://www.google.com/search?q=weather" >/dev/null 2>&1
+    APP_TAG="chrome"
     ;;
 esac
 sleep 12

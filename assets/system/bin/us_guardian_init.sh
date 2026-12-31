@@ -28,8 +28,8 @@ for pkg_perm in \
   "com.google.android.googlequicksearchbox:android.permission.ACCESS_FINE_LOCATION" \
   "com.google.android.googlequicksearchbox:android.permission.ACCESS_COARSE_LOCATION" \
   "com.google.android.googlequicksearchbox:android.permission.ACCESS_BACKGROUND_LOCATION" \
-  "org.cromite.cromite:android.permission.ACCESS_FINE_LOCATION" \
-  "org.cromite.cromite:android.permission.ACCESS_COARSE_LOCATION"
+  "com.android.chrome:android.permission.ACCESS_FINE_LOCATION" \
+  "com.android.chrome:android.permission.ACCESS_COARSE_LOCATION"
 do
   pm grant "${pkg_perm%%:*}" "${pkg_perm#*:}" 2>/dev/null || true
 done

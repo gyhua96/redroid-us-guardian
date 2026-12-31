@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Fetch all required binary assets (GNSS 2.1 HAL, vendor libs, LineageOS WebView,
-# ReZygisk, Vector, PlayIntegrityFix, v2rayNG, Cromite) from official upstream sources.
+# ReZygisk, Vector, PlayIntegrityFix, v2rayNG) from official upstream sources.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -84,7 +84,6 @@ dl_latest("PerformanC/ReZygisk", r"ReZygisk.*release\.zip$", "assets/system/etc/
 dl_latest("JingMatrix/Vector", r"Vector.*release\.zip$", "assets/system/etc/us_guardian/pkg/Vector-release.zip")
 dl_latest("KOWX712/PlayIntegrityFix", r"PlayIntegrityFix.*\.zip$", "assets/system/etc/us_guardian/pkg/PlayIntegrityFix.zip")
 dl_latest("2dust/v2rayNG", r"v2rayNG_.*_x86_64\.apk$", "assets/system/etc/us_guardian/pkg/v2rayNG_x86_64.apk")
-dl_latest("uazo/cromite", r"^x64_ChromePublic\.apk$", "assets/system/etc/us_guardian/pkg/Cromite_x64.apk")
 PY
 
 echo "=== All assets prepared successfully! Now run: bash build.sh ==="
